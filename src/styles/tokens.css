@@ -1,0 +1,72 @@
+/* ── src/styles/tokens.css ──────────────────── */
+:root {
+
+    /* Brand Colours */
+    --coral: #F07A56;
+    --coral-dark: #D6623C;
+    --coral-light: #FDE8DF;
+    --coral-subtle: #FDF3EE;
+    --teal: #3A9B9D;
+    --teal-light: #DFF0F0;
+    --yellow: #F5C842;
+    --yellow-light: #FEF6DC;
+    --sage: #7BAF8A;
+    --sage-light: #E4F0E8;
+    --lavender: #9B8FD4;
+    --lavender-light: #EEEAFF;
+    --blush: #E8849A;
+    --blush-light: #FCEEF2;
+    --amber: #E09B45;
+    --amber-light: #FBF0DE;
+    --sky: #5B9ED4;
+    --sky-light: #E0EEFA;
+
+    /* Neutrals */
+    --charcoal: #252220;
+    --ink: #3A3530;
+    --warm-gray: #8C847C;
+    --muted: #B0A89E;
+    --rule: #E8E0D5;
+    --light-bg: #F0EAE0;
+    --cream: #FDF8F0;
+    --warm-white: #FFFCF7;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 100px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 4px rgba(60, 40, 20, 0.08);
+    --shadow-md: 0 4px 16px rgba(60, 40, 20, 0.10);
+    --shadow-lg: 0 8px 32px rgba(60, 40, 20, 0.14);
+
+    /* Transitions */
+    --ease: 0.2s ease;
+    --ease-lift: 0.18s ease;
+    --ease-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Fonts */
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    /* Player Tile Colours */
+    --player-ember: #F07A56;
+    --player-teal: #3A9B9D;
+    --player-saffron: #F5C842;
+    --player-sage: #7BAF8A;
+    --player-lavender: #9B8FD4;
+    --player-blush: #E8849A;
+    --player-amber: #E09B45;
+    --player-sky: #5B9ED4;
+}

@@ -1,0 +1,39 @@
+/* ── src/components/SignUpForm/sign-up-form.css ──────────────────── */
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.password-strength {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.strength-bar {
+    height: 3px;
+    flex: 1;
+    border-radius: 2px;
+    background: var(--rule);
+    transition: background var(--ease);
+}
+
+.strength-bar--weak {
+    background: var(--blush);
+}
+
+.strength-bar--medium {
+    background: var(--yellow);
+}
+
+.strength-bar--strong {
+    background: var(--sage);
+}

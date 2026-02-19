@@ -1,0 +1,42 @@
+/* ── src/components/Badge/badge.css ──────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-coral {
+    background: var(--coral-light);
+    color: var(--coral-dark);
+}
+
+.badge-teal {
+    background: var(--teal-light);
+    color: var(--teal);
+}
+
+.badge-sage {
+    background: var(--sage-light);
+    color: #4A8A5A;
+}
+
+.badge-yellow {
+    background: var(--yellow-light);
+    color: #9A7A00;
+}
+
+.badge-dark {
+    background: var(--charcoal);
+    color: white;
+}
+
+.badge-live {
+    background: #E8F8EE;
+    color: #3A8A58;
+}

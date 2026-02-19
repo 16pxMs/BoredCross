@@ -1,0 +1,91 @@
+/* ── src/components/Tile/tile.css ──────────────────── */
+.tile {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform var(--ease-spring);
+}
+
+.tile-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.tile-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+}
+
+.tile--empty {
+    background: var(--light-bg);
+    border: 2px solid var(--rule);
+    box-shadow: none;
+}
+
+.tile--black {
+    background: rgba(37, 34, 32, 0.08);
+    box-shadow: none;
+}
+
+.tile--claimed {
+    animation: claimPulse 1.4s ease-in-out infinite;
+}
+
+.tile--reveal {
+    animation: tileReveal var(--ease-spring) both;
+}
+
+.tile-num {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    font-size: 7px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    opacity: 0.65;
+}
+
+.tile--ember {
+    background: var(--player-ember);
+}
+
+.tile--teal {
+    background: var(--player-teal);
+}
+
+.tile--saffron {
+    background: var(--player-saffron);
+    color: var(--charcoal);
+}
+
+.tile--sage {
+    background: var(--player-sage);
+}
+
+.tile--lavender {
+    background: var(--player-lavender);
+}
+
+.tile--blush {
+    background: var(--player-blush);
+}
+
+.tile--amber {
+    background: var(--player-amber);
+}
+
+.tile--sky {
+    background: var(--player-sky);
+}

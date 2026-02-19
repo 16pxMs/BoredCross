@@ -1,0 +1,33 @@
+/* ── src/components/Input/input.css ──────────────────── */
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--warm-white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.input::placeholder {
+    color: var(--muted);
+}
+
+.input:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(240, 122, 86, 0.12);
+}
+
+
+.input-error {
+    border-color: var(--blush);
+    box-shadow: 0 0 0 3px rgba(232, 132, 154, 0.12);
+}
+
+.input-success {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(123, 175, 138, 0.12);
+}

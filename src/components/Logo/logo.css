@@ -1,0 +1,41 @@
+/* ── src/components/Logo/logo.css ──────────────────── */
+
+.app-logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo-text-let {
+    color: var(--coral);
+}
+
+/* Variants */
+.variant-default .logo-text-cross {
+    color: var(--charcoal);
+}
+
+.variant-light .logo-text-cross {
+    color: white;
+}
+
+/* Sizes */
+.size-small {
+    font-size: 20px;
+}
+
+.size-medium {
+    font-size: 24px;
+}
+
+.size-large {
+    font-size: 32px;
+}
+
+.size-huge {
+    font-size: 52px;
+    letter-spacing: -2px;
+}

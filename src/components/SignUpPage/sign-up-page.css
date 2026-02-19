@@ -1,0 +1,420 @@
+/* ── src/components/SignUpPage/sign-up-page.css ──────────────────── */
+
+/* Layout & Split Screen */
+.signup-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.signup-left {
+    width: 50%;
+    background: var(--charcoal);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 64px;
+    overflow: hidden;
+    color: white;
+}
+
+.signup-right {
+    width: 50%;
+    background: var(--warm-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.signup-form-wrapper {
+    width: auto;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.6s ease-out;
+}
+
+/* Responsive: Mobile View */
+@media (max-width: 800px) {
+    .signup-left {
+        display: none;
+    }
+
+    .signup-right {
+        width: 100%;
+        padding: 24px;
+        background: var(--warm-white);
+    }
+
+    .signup-form-wrapper {
+        max-width: 100%;
+    }
+}
+
+/* Background Blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.blob-1 {
+    width: 340px;
+    height: 340px;
+    background: var(--coral);
+    top: -40px;
+    left: -60px;
+    animation: blobDrift1 12s ease-in-out infinite;
+}
+
+.blob-2 {
+    width: 280px;
+    height: 280px;
+    background: var(--teal);
+    bottom: -40px;
+    right: -50px;
+    animation: blobDrift2 15s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--yellow);
+    bottom: 10%;
+    left: -40px;
+    filter: blur(60px);
+    animation: blobDrift3 18s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes blobDrift1 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(30px, 20px) scale(1.05);
+    }
+}
+
+@keyframes blobDrift2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-20px, 40px) scale(1.1);
+    }
+}
+
+@keyframes blobDrift3 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px, -20px) scale(0.9);
+    }
+}
+
+@keyframes ripple-effect {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Left Panel Elements */
+.logo-row {
+    z-index: 10;
+}
+
+.board-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+    z-index: 10;
+}
+
+/* Crossword Board Grid */
+.cw-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 36px);
+    gap: 3px;
+}
+
+.cw-cell {
+    width: 36px;
+    height: 36px;
+    border-radius: 5px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+}
+
+.cw-cell--black {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.cw-cell--empty {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+
+.cw-cell--filled {
+    /* background set inline */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cw-clue-num {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 7px;
+    opacity: 0.6;
+    color: var(--charcoal);
+    line-height: 1;
+}
+
+/* Player Presence Row */
+.presence-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    z-index: 10;
+}
+
+.avatars-stack {
+    display: flex;
+}
+
+.avatar-stack-item {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 10px;
+    color: white;
+    /* Default text color */
+    margin-left: -6px;
+}
+
+.avatar-stack-item:first-child {
+    margin-left: 0;
+}
+
+/* Specific text color for yellow avatar */
+.avatar-stack-item[style*="background: var(--yellow)"] {
+    color: var(--charcoal) !important;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    background: #5BD47A;
+    border-radius: 50%;
+    animation: livePulse 1.5s ease-in-out infinite;
+}
+
+.live-text {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Headline Area */
+.headline-area {
+    z-index: 10;
+}
+
+.headline-text {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.headline-subtext {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.45);
+    max-width: 320px;
+    margin-top: 16px;
+}
+
+/* Right Panel Styles */
+.eyebrow-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.eyebrow-line {
+    width: 20px;
+    height: 2px;
+    background: var(--coral);
+}
+
+.eyebrow-text {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--warm-gray);
+}
+
+.form-headline {
+    margin-bottom: 8px;
+}
+
+.form-subtext {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--warm-gray);
+    margin-bottom: 36px;
+}
+
+/* Input Icons */
+.input-wrapper {
+    position: relative;
+    width: 400px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.input-with-icon {
+    padding-left: 42px !important;
+}
+
+/* Join Button Effects */
+.btn-join {
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+    width: 400px !important;
+    /* Force width */
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-join::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    pointer-events: none;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    width: 100px;
+    height: 100px;
+    /* Base size, scaled up by animation */
+    pointer-events: none;
+    animation: ripple-effect 0.5s ease-out forwards;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer Links */
+.footer-links {
+    margin-top: 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-link {
+    color: var(--coral);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+.terms-text {
+    font-size: 11px;
+    color: #BDB5AC;
+}
+
+.terms-link {
+    color: var(--warm-gray);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.signup-fields-container>.field-group {
+    margin-bottom: 1em;
+}

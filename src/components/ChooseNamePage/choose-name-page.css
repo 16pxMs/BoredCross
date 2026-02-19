@@ -1,0 +1,429 @@
+/* ── src/components/ChooseNamePage/choose-name-page.css ──────────────────── */
+
+/* Page Layout */
+.choose-name-container {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header */
+.choose-header {
+    height: 80px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeDown 0.4s ease forwards;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+/* Main Section */
+.choose-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 32px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Top Label */
+.top-label {
+    text-align: center;
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+}
+
+.label-heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    color: var(--charcoal);
+}
+
+.label-subtext {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-top: 5px;
+}
+
+/* Tile Stage */
+.tile-stage {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: 24px 0;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+}
+
+.ghost-tiles {
+    display: flex;
+    gap: 6px;
+}
+
+.ghost-tile {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    border: 2.5px dashed var(--rule);
+    background: rgba(240, 234, 224, 0.5);
+    opacity: 0.4;
+    animation: ghostPulse 2s ease-in-out infinite;
+}
+
+@keyframes ghostPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.empty-hint {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Filled State - Letter Tiles */
+.letter-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 20px;
+}
+
+.letter-tile {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 36px;
+    color: white;
+    background: var(--player-colour, #F9C8A8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+    /* Animation applied inline via style for entrance */
+    transition: background 0.1s;
+    /* Instant color change */
+}
+
+.letter-tile.dark-text {
+    color: var(--charcoal);
+}
+
+.letter-tile.pop-in {
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.letter-tile.pop-out {
+    animation: popOut 0.2s ease forwards;
+}
+
+.letter-tile.wave {
+    animation: wave 0.4s ease;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.4) rotate(-8deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes popOut {
+    from {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(0.3) rotate(8deg);
+        opacity: 0;
+    }
+}
+
+@keyframes wave {
+    0% {
+        transform: scale(1) rotate(0);
+    }
+
+    50% {
+        transform: scale(1.15) rotate(3deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Bottom Dock */
+.bottom-dock {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+/* Colour Picker */
+.colour-picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.colour-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.swatches {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+}
+
+.swatch:hover {
+    transform: scale(1.18) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.swatch.selected {
+    border-color: white;
+    box-shadow: 0 0 0 2px var(--charcoal), 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: scale(1.12) translateY(-2px);
+}
+
+.swatch.dark-check {
+    color: var(--charcoal);
+}
+
+/* Name Input */
+.input-container {
+    position: relative;
+    width: 100%;
+}
+
+.name-input {
+    width: 100%;
+    padding: 20px 28px;
+    border: 2.5px solid var(--rule);
+    border-radius: 20px;
+    background: white;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--charcoal);
+    letter-spacing: -0.5px;
+    text-align: center;
+    outline: none;
+    caret-color: var(--coral);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.name-input::placeholder {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--rule);
+}
+
+.name-input:focus {
+    border-color: var(--player-colour);
+    box-shadow: 0 0 0 4px var(--focus-shadow, rgba(0, 0, 0, 0.05));
+}
+
+.char-count {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.char-count.warn {
+    color: var(--amber);
+}
+
+.char-count.error {
+    color: var(--blush);
+}
+
+/* Continue Button */
+.btn-continue {
+    width: 100%;
+    padding: 17px 0;
+    border-radius: 16px;
+    border: none;
+    background: var(--coral);
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.2px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: all 0.2s ease;
+}
+
+.btn-continue:disabled {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+}
+
+.btn-continue:not(:disabled) {
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(240, 122, 86, 0.35);
+}
+
+.btn-continue:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(240, 122, 86, 0.45);
+    background: var(--coral-dark);
+}
+
+.btn-continue:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* Inherit ripple from previous files/global or redefine if needed. 
+   Redefining here specifically for this page as requested */
+.ripple-btn {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleAnim 0.5s ease-out forwards;
+    pointer-events: none;
+    width: 60px;
+    height: 60px;
+    z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .header-logo {
+        font-size: 20px;
+    }
+
+    .choose-header {
+        height: 64px;
+        padding: 0 20px;
+    }
+
+    .label-heading {
+        font-size: 24px;
+    }
+
+    .swatch {
+        width: 32px;
+        height: 32px;
+    }
+
+    .letter-tile {
+        width: 54px;
+        height: 54px;
+        font-size: 26px;
+        border-radius: 10px;
+    }
+
+    .name-input {
+        font-size: 22px;
+        padding: 16px 20px;
+    }
+
+    .colour-picker-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
